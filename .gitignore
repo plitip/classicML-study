@@ -1,0 +1,12 @@
+# Jupyter auto-saves
+.ipynb_checkpoints/
+
+# Datasets (download links are in the README)
+SMSSpamCollection
+sms+spam+collection.zip
+readme
+optdigits.tra
+New folder (2)/
+
+# Empty placeholder
+perceptronfromscratch.py
