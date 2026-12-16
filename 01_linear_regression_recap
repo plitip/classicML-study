@@ -1,0 +1,51 @@
+import numpy as np
+x_train = np.array([0.8, 1.0, 1.2, 1.5, 1.8, 2.0, 2.3, 2.6])
+y_train = np.array([205, 262, 284, 361, 398, 455, 522, 561])
+
+x_test = np.array([1.1, 1.6, 2.2, 2.8])
+y_test = np.array([268, 365, 497, 603])
+# house prices example
+w=0
+b=0
+a=0.1
+for i in range(len(x_train)):
+    guess= w*x_train[i] +b
+    error = y_train[i]-guess
+    slope = (error)*x_train[i]
+    w=w+a*(slope)
+    b= b+a*(error)*1
+print(w,b)
+#output: 167.81057938828306 119.95851385610827
+for i in range(len(x_test)):
+    guess= w*x_test[i] +b
+    print(guess, y_test[i])
+#outputs:
+"""
+304.55015118321967 268 
+388.4554408773612 365
+489.141788510331 497
+589.8281361433009 603
+"""
+for n in range(1000):
+    for i in range(len(x_train)):
+        guess= w*x_train[i] +b
+        error = y_train[i]-guess
+        slope = (error)*x_train[i]
+        w=w+a*(slope)
+        b= b+a*(error)*1
+print("==========IMPROVED============")
+print(w,b)
+#OUTPUT: 194.27475182514004 59.320669295658455
+# this time it will loop a thousand times of the main loop just to fine the right weight and bias
+for i in range(len(x_test)):
+    guess= w*x_test[i] +b
+    print(guess, y_test[i])
+"""
+OUTPUT:
+273.0228963033125 268
+370.1602722158825 365
+486.7251233109666 497
+603.2899744060505 603
+"""
+# each house pulls it to fit that specfic house so it never reaches the true bottom of the gradient descent
+# note: lowering the alpha will improve results
